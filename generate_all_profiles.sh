@@ -4,9 +4,11 @@ set -e
 # CGMES profiles
 cgmes_profiles=(
   core_equipment
+  customer
   diagram_layout
   equipment_boundary
   geographical_location
+  object_registry
   operation
   short_circuit
   state_variables
