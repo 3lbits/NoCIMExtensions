@@ -48,6 +48,21 @@ nav:
 - Models:
   - Profiles:
     - Overview: Models/Profiles/index.md
+    - CDPSM:
+      - Customer:
+        - Overview: Models/Profiles/Customer/index.md
+        - Abstract Classes:
+          - IdentifiedObject: Models/Profiles/Customer/AbstractClasses/IdentifiedObject.md
+        - Concrete Classes:
+          - UsagePoint: Models/Profiles/Customer/ConcreteClasses/UsagePoint.md
+        - Enumerations:
+          - AmiBillingReadyKind: Models/Profiles/Customer/Enumerations/AmiBillingReadyKind.md
+          - PhaseCode: Models/Profiles/Customer/Enumerations/PhaseCode.md
+          - UsagePointConnectedKind: Models/Profiles/Customer/Enumerations/UsagePointConnectedKind.md
+        - Types:
+          - ActivePower: Models/Profiles/Customer/Types/ActivePower.md
+          - CurrentFlow: Models/Profiles/Customer/Types/CurrentFlow.md
+          - Voltage: Models/Profiles/Customer/Types/Voltage.md
     - CGMES:
       - CoreEquipment:
         - Overview: Models/Profiles/CoreEquipment/index.md
@@ -554,6 +569,16 @@ nav:
           - DCTopologicalNode: Models/Profiles/Topology/ConcreteClasses/DCTopologicalNode.md
           - Terminal: Models/Profiles/Topology/ConcreteClasses/Terminal.md
           - TopologicalNode: Models/Profiles/Topology/ConcreteClasses/TopologicalNode.md
+    - Network Codes:
+      - ObjectRegistry:
+        - Overview: Models/Profiles/ObjectRegistry/index.md
+        - Abstract Classes:
+          - IdentifiedObject: Models/Profiles/ObjectRegistry/AbstractClasses/IdentifiedObject.md
+        - Concrete Classes:
+          - Name: Models/Profiles/ObjectRegistry/ConcreteClasses/Name.md
+          - NameType: Models/Profiles/ObjectRegistry/ConcreteClasses/NameType.md
+          - NamingAuthority: Models/Profiles/ObjectRegistry/ConcreteClasses/NamingAuthority.md
+          - ObjectType: Models/Profiles/ObjectRegistry/ConcreteClasses/ObjectType.md
     - Norwegian Profiles:
       - AviationObstacle:
         - Overview: Models/Profiles/AviationObstacle/index.md
