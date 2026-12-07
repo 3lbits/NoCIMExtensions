@@ -19,7 +19,9 @@ The CGMES (Common Grid Model Exchange Standard) LinkML schemas include ENTSO-E p
 
 ## Network Codes
 
-- [ObjectRegistry](ObjectRegistry/index.md)
+Network Codes profiles use CIM extensions to support data exchanges for European network code processes. These extensions can also be used for other exchanges. See ENTSO-E's [Network Codes Related Canonical Extensions Specification](https://eepublicdownloads.entsoe.eu/clean-documents/CIM_documents/Grid_Model_CIM/NetworkCodes_Related_Cannonical_Extensions_v2.1.pdf).
+
+- [ObjectRegistry](ObjectRegistry/index.md) supports the exchange of names and codes associated with model objects. See the [Object Registry Profile Specification](https://eepublicdownloads.blob.core.windows.net/public-cdn-container/clean-documents/CIM_documents/Grid_Model_CIM/NC/2.3/ObjectRegistry_Profile_Specification_v2.2.2.pdf).
 
 ## Norwegian Profiles
 
