@@ -48,6 +48,21 @@ nav:
 - Models:
   - Profiles:
     - Overview: Models/Profiles/index.md
+    - CDPSM:
+      - Customer:
+        - Overview: Models/Profiles/Customer/index.md
+        - Abstract Classes:
+          - IdentifiedObject: Models/Profiles/Customer/AbstractClasses/IdentifiedObject.md
+        - Concrete Classes:
+          - UsagePoint: Models/Profiles/Customer/ConcreteClasses/UsagePoint.md
+        - Enumerations:
+          - AmiBillingReadyKind: Models/Profiles/Customer/Enumerations/AmiBillingReadyKind.md
+          - PhaseCode: Models/Profiles/Customer/Enumerations/PhaseCode.md
+          - UsagePointConnectedKind: Models/Profiles/Customer/Enumerations/UsagePointConnectedKind.md
+        - Types:
+          - ActivePower: Models/Profiles/Customer/Types/ActivePower.md
+          - CurrentFlow: Models/Profiles/Customer/Types/CurrentFlow.md
+          - Voltage: Models/Profiles/Customer/Types/Voltage.md
     - CGMES:
       - CoreEquipment:
         - Overview: Models/Profiles/CoreEquipment/index.md
@@ -257,20 +272,6 @@ nav:
           - Susceptance: Models/Profiles/CoreEquipment/Types/Susceptance.md
           - Voltage: Models/Profiles/CoreEquipment/Types/Voltage.md
           - VoltagePerReactivePower: Models/Profiles/CoreEquipment/Types/VoltagePerReactivePower.md
-      - Customer:
-        - Overview: Models/Profiles/Customer/index.md
-        - Abstract Classes:
-          - IdentifiedObject: Models/Profiles/Customer/AbstractClasses/IdentifiedObject.md
-        - Concrete Classes:
-          - UsagePoint: Models/Profiles/Customer/ConcreteClasses/UsagePoint.md
-        - Enumerations:
-          - AmiBillingReadyKind: Models/Profiles/Customer/Enumerations/AmiBillingReadyKind.md
-          - PhaseCode: Models/Profiles/Customer/Enumerations/PhaseCode.md
-          - UsagePointConnectedKind: Models/Profiles/Customer/Enumerations/UsagePointConnectedKind.md
-        - Types:
-          - ActivePower: Models/Profiles/Customer/Types/ActivePower.md
-          - CurrentFlow: Models/Profiles/Customer/Types/CurrentFlow.md
-          - Voltage: Models/Profiles/Customer/Types/Voltage.md
       - DiagramLayout:
         - Overview: Models/Profiles/DiagramLayout/index.md
         - Abstract Classes:
