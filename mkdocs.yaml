@@ -329,15 +329,6 @@ nav:
           - StreetAddress: Models/Profiles/GeographicalLocation/ConcreteClasses/StreetAddress.md
           - StreetDetail: Models/Profiles/GeographicalLocation/ConcreteClasses/StreetDetail.md
           - TownDetail: Models/Profiles/GeographicalLocation/ConcreteClasses/TownDetail.md
-      - ObjectRegistry:
-        - Overview: Models/Profiles/ObjectRegistry/index.md
-        - Abstract Classes:
-          - IdentifiedObject: Models/Profiles/ObjectRegistry/AbstractClasses/IdentifiedObject.md
-        - Concrete Classes:
-          - Name: Models/Profiles/ObjectRegistry/ConcreteClasses/Name.md
-          - NameType: Models/Profiles/ObjectRegistry/ConcreteClasses/NameType.md
-          - NamingAuthority: Models/Profiles/ObjectRegistry/ConcreteClasses/NamingAuthority.md
-          - ObjectType: Models/Profiles/ObjectRegistry/ConcreteClasses/ObjectType.md
       - Operation:
         - Overview: Models/Profiles/Operation/index.md
         - Abstract Classes:
@@ -577,6 +568,16 @@ nav:
           - DCTopologicalNode: Models/Profiles/Topology/ConcreteClasses/DCTopologicalNode.md
           - Terminal: Models/Profiles/Topology/ConcreteClasses/Terminal.md
           - TopologicalNode: Models/Profiles/Topology/ConcreteClasses/TopologicalNode.md
+    - Network Codes:
+      - ObjectRegistry:
+        - Overview: Models/Profiles/ObjectRegistry/index.md
+        - Abstract Classes:
+          - IdentifiedObject: Models/Profiles/ObjectRegistry/AbstractClasses/IdentifiedObject.md
+        - Concrete Classes:
+          - Name: Models/Profiles/ObjectRegistry/ConcreteClasses/Name.md
+          - NameType: Models/Profiles/ObjectRegistry/ConcreteClasses/NameType.md
+          - NamingAuthority: Models/Profiles/ObjectRegistry/ConcreteClasses/NamingAuthority.md
+          - ObjectType: Models/Profiles/ObjectRegistry/ConcreteClasses/ObjectType.md
     - Norwegian Profiles:
       - AviationObstacle:
         - Overview: Models/Profiles/AviationObstacle/index.md

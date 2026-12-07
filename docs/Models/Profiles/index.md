@@ -11,12 +11,15 @@ The CGMES (Common Grid Model Exchange Standard) LinkML schemas include ENTSO-E p
 - [DiagramLayout](DiagramLayout/index.md)
 - [EquipmentBoundary](EquipmentBoundary/index.md)
 - [GeographicalLocation](GeographicalLocation/index.md)
-- [ObjectRegistry](ObjectRegistry/index.md)
 - [Operation](Operation/index.md)
 - [ShortCircuit](ShortCircuit/index.md)
 - [StateVariables](StateVariables/index.md)
 - [SteadyStateHypothesis](SteadyStateHypothesis/index.md)
 - [Topology](Topology/index.md)
+
+## Network Codes
+
+- [ObjectRegistry](ObjectRegistry/index.md)
 
 ## Norwegian Profiles
 
