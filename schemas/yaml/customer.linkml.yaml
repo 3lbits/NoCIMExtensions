@@ -199,27 +199,6 @@ classes:
         range: string
         minimum_cardinality: 0
         maximum_cardinality: 1
-      value:
-        annotations:
-          ea_guid: "EAID_133597D7_9050_4335_B968_86AF7E16558C"
-        slot_uri: cim:ActivePower.value
-        range: float
-        minimum_cardinality: 0
-        maximum_cardinality: 1
-      value:
-        annotations:
-          ea_guid: "EAID_83BDDC04_3689_432d_BF6E_0712C32CE504"
-        slot_uri: cim:CurrentFlow.value
-        range: float
-        minimum_cardinality: 0
-        maximum_cardinality: 1
-      value:
-        annotations:
-          ea_guid: "EAID_C86122FF_94E1_4244_975A_BA865D8135BC"
-        slot_uri: cim:Voltage.value
-        range: float
-        minimum_cardinality: 0
-        maximum_cardinality: 1
 types:
   ActivePower:
     uri: xsd:float
