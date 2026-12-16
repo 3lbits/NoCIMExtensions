@@ -12,10 +12,12 @@ Profiles:
 
 - [AviationObstacle](Models/Profiles/AviationObstacle/index.md)
 - [CoreEquipment](Models/Profiles/CoreEquipment/index.md)
+- [Customer](Models/Profiles/Customer/index.md)
 - [DiagramLayout](Models/Profiles/DiagramLayout/index.md)
 - [EquipmentBoundary](Models/Profiles/EquipmentBoundary/index.md)
 - [GeographicalLocation](Models/Profiles/GeographicalLocation/index.md)
 - [GridCapacity](Models/Profiles/GridCapacity/index.md)
+- [ObjectRegistry](Models/Profiles/ObjectRegistry/index.md)
 - [Operation](Models/Profiles/Operation/index.md)
 - [ShortCircuit](Models/Profiles/ShortCircuit/index.md)
 - [StateVariables](Models/Profiles/StateVariables/index.md)

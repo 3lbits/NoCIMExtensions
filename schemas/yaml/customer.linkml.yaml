@@ -1,0 +1,425 @@
+id: http://www.ucaiug.org/profile#
+name: Customer
+title: Customer Vocabulary
+annotations:
+  copyright: "Copyright 2026 UCAIug SPDX-License-Identifier: Apache-2.0"
+prefixes:
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  this: http://www.ucaiug.org/profile#
+  linkml: https://w3id.org/linkml/
+  sh: http://www.w3.org/ns/shacl#
+  skos: http://www.w3.org/2004/02/skos/core#
+  dc: http://purl.org/dc/elements/1.1/
+  profcim: http://iec.ch/TC57/ns/CIM/prof-cim#
+  owl: http://www.w3.org/2002/07/owl#
+  cim: http://iec.ch/TC57/CIM100#
+  cims: http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#
+  dct: http://purl.org/dc/terms/
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  dcat: http://www.w3.org/ns/dcat#
+  eu: http://iec.ch/TC57/CIM100-European#
+imports:
+- linkml:types
+default_curi_maps:
+- semweb_context
+default_range: string
+default_prefix: this
+classes:
+  IdentifiedObject:
+    description: "This is a root class to provide common identification for all classes needing identification and naming attributes."
+    annotations:
+      ea_guid: "EAID_055C5806_E9D8_4a7a_9307_DAF7C31763C7"
+    abstract: true
+    class_uri: cim:IdentifiedObject
+    attributes:
+      mRID:
+        description: "Master resource identifier issued by a model authority. The mRID is unique within an exchange context. Global uniqueness is easily achieved by using a UUID, as specified in RFC 4122, for the mRID. The use of UUID is strongly recommended.For CIMXML data files in RDF syntax conforming to IEC 61970-552, the mRID is mapped to rdf:ID or rdf:about attributes that identify CIM object elements."
+        annotations:
+          ea_guid: "EAID_C775F80A_A23D_4f38_AB9D_49D1FA882337"
+        slot_uri: cim:IdentifiedObject.mRID
+        range: string
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      description:
+        description: "The description is a free human readable text describing or naming the object. It may be non unique and may not correlate to a naming hierarchy."
+        annotations:
+          ea_guid: "EAID_13104BE9_CB1E_4dde_9A52_D7EE95DF7B65"
+        slot_uri: cim:IdentifiedObject.description
+        range: string
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      name:
+        description: "The name is any free human readable and possibly non unique text naming the object."
+        annotations:
+          ea_guid: "EAID_870F033B_EDA6_4a32_A5AD_47DCBBFE2997"
+        slot_uri: cim:IdentifiedObject.name
+        range: string
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+  UsagePoint:
+    description: "Logical or physical point in the network to which readings or events may be attributed. Used at the place where a physical or virtual meter may be located; however, it is not required that a meter be present."
+    annotations:
+      ea_guid: "EAID_54796D9B_C2B0_4186_99CB_70E4CEF64C85"
+    is_a: IdentifiedObject
+    class_uri: cim:UsagePoint
+    attributes:
+      checkBilling:
+        description: "True if as a result of an inspection or otherwise, there is a reason to suspect that a previous billing may have been performed with erroneous data. Value should be reset once this potential discrepancy has been resolved."
+        annotations:
+          ea_guid: "EAID_DE77B4A2_8577_4794_A6E5_9FF152E87610"
+        slot_uri: cim:UsagePoint.checkBilling
+        range: boolean
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      connectionCategory:
+        description: "A code used to specify the connection category, e.g., low voltage or low pressure, where the usage point is defined."
+        annotations:
+          ea_guid: "EAID_A1047581_241C_49d1_8D53_50E0B42F6E87"
+        slot_uri: cim:UsagePoint.connectionCategory
+        range: string
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      disconnectionMethod:
+        description: "Is an indication of how the usage point is physically connected or disconnected."
+        annotations:
+          ea_guid: "EAID_DD0D8899_65DB_4258_A2DA_E8FE6465F708"
+        slot_uri: cim:UsagePoint.disconnectionMethod
+        range: string
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      estimatedLoad:
+        description: "Estimated load."
+        annotations:
+          ea_guid: "EAID_898BD45F_3FC0_496c_AB0E_B3F2F5AA82E8"
+        slot_uri: cim:UsagePoint.estimatedLoad
+        range: CurrentFlow
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      grounded:
+        description: "True if grounded."
+        annotations:
+          ea_guid: "EAID_EAE2E1D6_0B57_4e0a_BBB1_735E2ACF1EE7"
+        slot_uri: cim:UsagePoint.grounded
+        range: boolean
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      isSdp:
+        description: "If true, this usage point is a service delivery point, i.e., a usage point where the ownership of the service changes hands."
+        annotations:
+          ea_guid: "EAID_947023F0_AAAE_4f68_9287_50DF8A55A4D0"
+        slot_uri: cim:UsagePoint.isSdp
+        range: boolean
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      isVirtual:
+        description: "If true, this usage point is virtual, i.e., no physical location exists in the network where a meter could be located to collect the meter readings. For example, one may define a virtual usage point to serve as an aggregation of usage for all of a company's premises distributed widely across the distribution territory. Otherwise, the usage point is physical, i.e., there is a logical point in the network where a meter could be located to collect meter readings."
+        annotations:
+          ea_guid: "EAID_3691658C_E34F_4fd0_92D4_A055A15072B7"
+        slot_uri: cim:UsagePoint.isVirtual
+        range: boolean
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      minimalUsageExpected:
+        description: "If true, minimal or zero usage is expected at this usage point for situations such as premises vacancy, logical or physical disconnect. It is used for readings validation and estimation."
+        annotations:
+          ea_guid: "EAID_08F9C82B_05D1_4ae2_AB07_12B0170ED05B"
+        slot_uri: cim:UsagePoint.minimalUsageExpected
+        range: boolean
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      nominalServiceVoltage:
+        description: "Nominal service voltage."
+        annotations:
+          ea_guid: "EAID_55F34C1B_875B_416f_AEA5_5B3A8B49ED28"
+        slot_uri: cim:UsagePoint.nominalServiceVoltage
+        range: Voltage
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      outageRegion:
+        description: "Outage region in which this usage point is located."
+        annotations:
+          ea_guid: "EAID_F58AEBC9_9D5F_4c50_A440_16103B7DF4EA"
+        slot_uri: cim:UsagePoint.outageRegion
+        range: string
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      phaseCount:
+        description: "Number of potential phases the Usage Point supports, typically 0, 1 or 3."
+        annotations:
+          ea_guid: "EAID_2DE5C100_2339_41d7_B012_E7C31DFECA21"
+        slot_uri: cim:UsagePoint.phaseCount
+        range: integer
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      ratedCurrent:
+        description: "Current flow that this usage point is configured to deliver."
+        annotations:
+          ea_guid: "EAID_142F3AD8_CABE_43ae_9AF3_A6D2F3118862"
+        slot_uri: cim:UsagePoint.ratedCurrent
+        range: CurrentFlow
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      ratedPower:
+        description: "Active power that this usage point is configured to deliver."
+        annotations:
+          ea_guid: "EAID_7FA07ABB_E5D0_4635_B946_967B8DD8F39A"
+        slot_uri: cim:UsagePoint.ratedPower
+        range: ActivePower
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      readCycle:
+        description: "Cycle day on which the meter for this usage point will normally be read.  Usually correlated with the billing cycle."
+        annotations:
+          ea_guid: "EAID_832B3B00_C670_40c6_949D_19596F8E59A7"
+        slot_uri: cim:UsagePoint.readCycle
+        range: string
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      readRoute:
+        description: "Identifier of the route to which this usage point is assigned for purposes of meter reading. Typically used to configure hand held meter reading systems prior to collection of reads."
+        annotations:
+          ea_guid: "EAID_6177C257_3701_48f7_B963_C7EACFBA6A0F"
+        slot_uri: cim:UsagePoint.readRoute
+        range: string
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      serviceDeliveryRemark:
+        description: "Remarks about this usage point, for example the reason for it being rated with a non-nominal priority."
+        annotations:
+          ea_guid: "EAID_66DA89F1_3EE7_4327_A46E_633BF0494BF4"
+        slot_uri: cim:UsagePoint.serviceDeliveryRemark
+        range: string
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      servicePriority:
+        description: "Priority of service for this usage point. Note that usage points at the same service location can have different priorities."
+        annotations:
+          ea_guid: "EAID_056904FD_D8E9_47dc_9613_5072C0990148"
+        slot_uri: cim:UsagePoint.servicePriority
+        range: string
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+types:
+  ActivePower:
+    uri: xsd:float
+    base: float
+    description: "Product of RMS value of the voltage and the RMS value of the in-phase component of the current."
+    annotations:
+      ea_guid: "EAID_E52EDC2D_8972_42c7_A7EB_D8C017E138A4"
+      cim_data_type: true
+      uri: cim:ActivePower
+  CurrentFlow:
+    uri: xsd:float
+    base: float
+    description: "Electrical current with sign convention: positive flow is out of the conducting equipment into the connectivity node. Can be both AC and DC."
+    annotations:
+      ea_guid: "EAID_DC3FD69C_E9B2_440d_A113_BE84B71BA691"
+      cim_data_type: true
+      uri: cim:CurrentFlow
+  Voltage:
+    uri: xsd:float
+    base: float
+    description: "Electrical voltage, can be both AC and DC."
+    annotations:
+      ea_guid: "EAID_233C330A_11B8_4705_879C_5497380F1D82"
+      cim_data_type: true
+      uri: cim:Voltage
+enums:
+  AmiBillingReadyKind:
+    description: "Lifecycle states of the metering installation at a usage point with respect to readiness for billing via advanced metering infrastructure reads."
+    annotations:
+      ea_guid: "EAID_E31A9764_F65A_4a70_B936_6128A32C0353"
+    enum_uri:  http://iec.ch/TC57/CIM100#AmiBillingReadyKind
+    permissible_values:
+      amiCapable:
+        meaning:  cim:AmiBillingReadyKind.amiCapable
+        description: "Usage point is equipped with an AMI capable meter that is not yet currently equipped with a communications module."
+        annotations:
+          ea_guid: "EAID_1A5859D6_149E_4b93_B8B4_09C7E53B57BD"
+      amiDisabled:
+        meaning:  cim:AmiBillingReadyKind.amiDisabled
+        description: "Usage point is equipped with an AMI capable meter; however, the AMI functionality has been disabled or is not being used."
+        annotations:
+          ea_guid: "EAID_FD29CB68_66E0_4238_BBB9_0E73322B2292"
+      billingApproved:
+        meaning:  cim:AmiBillingReadyKind.billingApproved
+        description: "Usage point is equipped with an operating AMI capable meter and accuracy has been certified for billing purposes."
+        annotations:
+          ea_guid: "EAID_9ADC2417_4D85_4d78_9A54_F2D12C0C1860"
+      enabled:
+        meaning:  cim:AmiBillingReadyKind.enabled
+        description: "Usage point is equipped with an AMI capable meter having communications capability."
+        annotations:
+          ea_guid: "EAID_CF70448A_6855_42fb_B84E_174152DEA3AE"
+      nonAmi:
+        meaning:  cim:AmiBillingReadyKind.nonAmi
+        description: "Usage point is equipped with a non AMI capable meter."
+        annotations:
+          ea_guid: "EAID_E7C2F2B1_6F4B_40de_8199_8E2E77CFFC89"
+      nonMetered:
+        meaning:  cim:AmiBillingReadyKind.nonMetered
+        description: "Usage point is not currently equipped with a meter."
+        annotations:
+          ea_guid: "EAID_5B7ACD6E_011F_4530_B4AC_7501C1C94921"
+      operable:
+        meaning:  cim:AmiBillingReadyKind.operable
+        description: "Usage point is equipped with an AMI capable meter that is functioning and communicating with the AMI network."
+        annotations:
+          ea_guid: "EAID_1E16365F_8608_4895_9DB5_8A8A60ED8813"
+  PhaseCode:
+    description: "An unordered enumeration of phase identifiers.  Allows designation of phases for both transmission and distribution equipment, circuits and loads.   The enumeration, by itself, does not describe how the phases are connected together or connected to ground.  Ground is not explicitly denoted as a phase.Residential and small commercial loads are often served from single-phase, or split-phase, secondary circuits. For the example of s12N, phases 1 and 2 refer to hot wires that are 180 degrees out of phase, while N refers to the neutral wire. Through single-phase transformer connections, these secondary circuits may be served from one or two of the primary phases A, B, and C. For three-phase loads, use the A, B, C phase codes instead of s12N.The integer values are from IEC 61968-9 to support revenue metering applications."
+    annotations:
+      ea_guid: "EAID_3687AEED_A1B1_4557_899E_5985D184FCE9"
+    enum_uri:  http://iec.ch/TC57/CIM100#PhaseCode
+    permissible_values:
+      A:
+        meaning:  cim:PhaseCode.A
+        description: "Phase A."
+        annotations:
+          ea_guid: "EAID_EA5174F8_A73C_4f4b_96AA_54EAFB16BC9F"
+      AB:
+        meaning:  cim:PhaseCode.AB
+        description: "Phases A and B."
+        annotations:
+          ea_guid: "EAID_77216F5E_3863_424c_91CD_4597AE97B61E"
+      ABC:
+        meaning:  cim:PhaseCode.ABC
+        description: "Phases A, B, and C."
+        annotations:
+          ea_guid: "EAID_5A6F7D82_6A2C_4eb3_90BC_8F77AAD9D50F"
+      ABCN:
+        meaning:  cim:PhaseCode.ABCN
+        description: "Phases A, B, C, and N."
+        annotations:
+          ea_guid: "EAID_8E38EE25_FD5C_4b01_938C_008998EDA526"
+      ABN:
+        meaning:  cim:PhaseCode.ABN
+        description: "Phases A, B, and neutral."
+        annotations:
+          ea_guid: "EAID_C5F9ED62_CB15_4c15_98DB_6593686F63E2"
+      AC:
+        meaning:  cim:PhaseCode.AC
+        description: "Phases A and C."
+        annotations:
+          ea_guid: "EAID_598C4480_5C39_4889_8BD1_D1D2BCEB4DEA"
+      ACN:
+        meaning:  cim:PhaseCode.ACN
+        description: "Phases A, C and neutral."
+        annotations:
+          ea_guid: "EAID_0396E7F5_6112_49e7_A7C8_7B7FA0214AA7"
+      AN:
+        meaning:  cim:PhaseCode.AN
+        description: "Phases A and neutral."
+        annotations:
+          ea_guid: "EAID_9B41A289_EDF6_4728_AABE_B11D2E617549"
+      B:
+        meaning:  cim:PhaseCode.B
+        description: "Phase B."
+        annotations:
+          ea_guid: "EAID_DF516C67_D4FE_4a6b_9FE7_54E54036C7CA"
+      BC:
+        meaning:  cim:PhaseCode.BC
+        description: "Phases B and C."
+        annotations:
+          ea_guid: "EAID_8124AC36_FD4D_4b64_A414_6F9B8D350469"
+      BCN:
+        meaning:  cim:PhaseCode.BCN
+        description: "Phases B, C, and neutral."
+        annotations:
+          ea_guid: "EAID_F494A423_E865_4c3d_8C83_180728F30A66"
+      BN:
+        meaning:  cim:PhaseCode.BN
+        description: "Phases B and neutral."
+        annotations:
+          ea_guid: "EAID_2780D899_5467_4920_8DAA_117051620D3A"
+      C:
+        meaning:  cim:PhaseCode.C
+        description: "Phase C."
+        annotations:
+          ea_guid: "EAID_8E5E8952_BD3F_4b06_A218_7A1EE85598D0"
+      CN:
+        meaning:  cim:PhaseCode.CN
+        description: "Phases C and neutral."
+        annotations:
+          ea_guid: "EAID_DEB66611_AEAD_4b57_8CBD_65D1931709CE"
+      N:
+        meaning:  cim:PhaseCode.N
+        description: "Neutral phase."
+        annotations:
+          ea_guid: "EAID_177D92A8_237D_4ec7_99BF_6BBE2AA2CE9E"
+      X:
+        meaning:  cim:PhaseCode.X
+        description: "Unknown non-neutral phase."
+        annotations:
+          ea_guid: "EAID_18C21147_5A05_4e89_857C_07DED480CDD7"
+      XN:
+        meaning:  cim:PhaseCode.XN
+        description: "Unknown non-neutral phase plus neutral."
+        annotations:
+          ea_guid: "EAID_C97339FF_B1B1_4b27_9F89_F1224B83DFCD"
+      XY:
+        meaning:  cim:PhaseCode.XY
+        description: "Two unknown non-neutral phases."
+        annotations:
+          ea_guid: "EAID_88204DE0_8923_4886_8C42_955E3147E39B"
+      XYN:
+        meaning:  cim:PhaseCode.XYN
+        description: "Two unknown non-neutral phases plus neutral."
+        annotations:
+          ea_guid: "EAID_BE6C0B89_4F67_41fa_B56D_1195F07B82E0"
+      none:
+        meaning:  cim:PhaseCode.none
+        description: "No phases specified."
+        annotations:
+          ea_guid: "EAID_39811306_A5CF_49f9_9D71_313B1B5BC519"
+      s1:
+        meaning:  cim:PhaseCode.s1
+        description: "Secondary phase 1."
+        annotations:
+          ea_guid: "EAID_50FB82A9_B3F5_4a7b_AF43_2EC84E06D953"
+      s12:
+        meaning:  cim:PhaseCode.s12
+        description: "Secondary phase 1 and 2."
+        annotations:
+          ea_guid: "EAID_939E2E11_8FE6_4d66_A048_8F990F9BEBF6"
+      s12N:
+        meaning:  cim:PhaseCode.s12N
+        description: "Secondary phases 1, 2, and neutral."
+        annotations:
+          ea_guid: "EAID_2E31EA79_AFF2_45bf_82E3_DD2DD070FDB6"
+      s1N:
+        meaning:  cim:PhaseCode.s1N
+        description: "Secondary phase 1 and neutral."
+        annotations:
+          ea_guid: "EAID_7CBBF307_75C0_4255_B181_0BB16E0B4A23"
+      s2:
+        meaning:  cim:PhaseCode.s2
+        description: "Secondary phase 2."
+        annotations:
+          ea_guid: "EAID_DD0F804D_9672_4043_8B7A_9937AC0C3BAB"
+      s2N:
+        meaning:  cim:PhaseCode.s2N
+        description: "Secondary phase 2 and neutral."
+        annotations:
+          ea_guid: "EAID_16119B57_3431_4045_A8EB_1618E844A397"
+  UsagePointConnectedKind:
+    description: "State of the usage point with respect to connection to the network."
+    annotations:
+      ea_guid: "EAID_28D01EAC_4704_4a35_8584_9D85CAAB9128"
+    enum_uri:  http://iec.ch/TC57/CIM100#UsagePointConnectedKind
+    permissible_values:
+      connected:
+        meaning:  cim:UsagePointConnectedKind.connected
+        description: "The usage point is connected to the network and able to receive or send the applicable commodity (electricity, gas, water, etc.)."
+        annotations:
+          ea_guid: "EAID_17FA1E04_B8F5_4e75_A5AE_A4B9961AB9C2"
+      logicallyDisconnected:
+        meaning:  cim:UsagePointConnectedKind.logicallyDisconnected
+        description: "The usage point has been disconnected through operation of a disconnect function within the meter present at the usage point.  The usage point is unable to receive or send the applicable commodity (electricity, gas, water, etc.)  A logical disconnect can often be achieved without utilising a field crew."
+        annotations:
+          ea_guid: "EAID_3B889020_3D2B_4c5b_8293_487E1DB4F11C"
+      physicallyDisconnected:
+        meaning:  cim:UsagePointConnectedKind.physicallyDisconnected
+        description: "The usage point has been disconnected from the network at a point upstream of the meter. The usage point is unable to receive or send the applicable commodity (electricity, gas, water, etc.). A physical disconnect is often achieved by utilising a field crew."
+        annotations:
+          ea_guid: "EAID_FAF8C3E7_6CCD_4d51_B83D_E70FC1AB16F7"

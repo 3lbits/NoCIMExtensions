@@ -1,0 +1,237 @@
+id: http://www.ucaiug.org/profile#
+name: ObjectRegistry
+title: ObjectRegistry Vocabulary
+annotations:
+  copyright: "Copyright 2026 UCAIug SPDX-License-Identifier: Apache-2.0"
+prefixes:
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  this: http://www.ucaiug.org/profile#
+  linkml: https://w3id.org/linkml/
+  sh: http://www.w3.org/ns/shacl#
+  skos: http://www.w3.org/2004/02/skos/core#
+  dc: http://purl.org/dc/elements/1.1/
+  profcim: http://iec.ch/TC57/ns/CIM/prof-cim#
+  owl: http://www.w3.org/2002/07/owl#
+  cim: http://iec.ch/TC57/CIM100#
+  cims: http://iec.ch/TC57/1999/rdf-schema-extensions-19990926#
+  dct: http://purl.org/dc/terms/
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  dcat: http://www.w3.org/ns/dcat#
+  eu: http://iec.ch/TC57/CIM100-European#
+  nc: http://entsoe.eu/ns/nc#
+imports:
+- linkml:types
+default_curi_maps:
+- semweb_context
+default_range: string
+default_prefix: this
+classes:
+  IdentifiedObject:
+    description: "This is a root class to provide common identification for all classes needing identification and naming attributes."
+    annotations:
+      ea_guid: "EAID_055C5806_E9D8_4a7a_9307_DAF7C31763C7"
+    abstract: true
+    class_uri: cim:IdentifiedObject
+    attributes:
+      mRID:
+        description: "Master resource identifier issued by a model authority. The mRID is unique within an exchange context. Global uniqueness is easily achieved by using a UUID, as specified in RFC 4122, for the mRID. The use of UUID is strongly recommended.For CIMXML data files in RDF syntax conforming to IEC 61970-552, the mRID is mapped to rdf:ID or rdf:about attributes that identify CIM object elements."
+        annotations:
+          ea_guid: "EAID_C775F80A_A23D_4f38_AB9D_49D1FA882337"
+        slot_uri: cim:IdentifiedObject.mRID
+        range: string
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      aliasName:
+        description: "The aliasName is free text human readable name of the object alternative to IdentifiedObject.name. It may be non unique and may not correlate to a naming hierarchy.The attribute aliasName is retained because of backwards compatibility between CIM relases. It is however recommended to replace aliasName with the Name class as aliasName is planned for retirement at a future time."
+        annotations:
+          ea_guid: "EAID_D4F8B75D_CDAD_4440_8092_1425101E5ABC"
+        slot_uri: cim:IdentifiedObject.aliasName
+        range: string
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      description:
+        description: "The description is a free human readable text describing or naming the object. It may be non unique and may not correlate to a naming hierarchy."
+        annotations:
+          ea_guid: "EAID_13104BE9_CB1E_4dde_9A52_D7EE95DF7B65"
+        slot_uri: cim:IdentifiedObject.description
+        range: string
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      energyIdentCodeEic:
+        description: "The attribute is used for an exchange of the EIC code (Energy identification Code). The length of the string is 16 characters as defined by the EIC code. For details on EIC scheme please refer to ENTSO-E web site."
+        annotations:
+          ea_guid: "EAID_1D8E1417_DB69_48e1_894E_45D2FCA2C06F"
+        slot_uri: eu:IdentifiedObject.energyIdentCodeEic
+        range: string
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      name:
+        description: "The name is any free human readable and possibly non unique text naming the object."
+        annotations:
+          ea_guid: "EAID_870F033B_EDA6_4a32_A5AD_47DCBBFE2997"
+        slot_uri: cim:IdentifiedObject.name
+        range: string
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      shortName:
+        description: "The attribute is used for an exchange of a human readable short name with length of the string 12 characters maximum."
+        annotations:
+          ea_guid: "EAID_2ADE284C_35EB_4009_AA99_98FCD8A47CD5"
+        slot_uri: eu:IdentifiedObject.shortName
+        range: string
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      ObjectType:
+        description: "The object type of the IdentifiedObject."
+        annotations:
+          ea_guid: "EAID_8E7CEC9A_F0B0_4f22_A0C9_19893B91D3F6-B"
+        slot_uri: nc:IdentifiedObject.ObjectType
+        range: ObjectType
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+  Name:
+    description: "The Name class provides the means to define any number of human readable  names for an object. A name is <b>not</b> to be used for defining inter-object relationships. For inter-object relationships instead use the object identification 'mRID'."
+    annotations:
+      ea_guid: "EAID_D6F3DF4E_3363_48d2_AB61_7872E337C422"
+    class_uri: cim:Name
+    attributes:
+      mRID:
+        description: "Master resource identifier issued by a model authority. The mRID is unique within an exchange context. Global uniqueness is easily achieved by using a UUID, as specified in RFC 4122, for the mRID. The use of UUID is strongly recommended.For CIMXML data files in RDF syntax conforming to IEC 61970-552, the mRID is mapped to rdf:ID or rdf:about attributes that identify CIM object elements."
+        annotations:
+          ea_guid: "EAID_6C47FA23_8814_4909_998C_24D1A1D15C36"
+        slot_uri: nc:Name.mRID
+        range: string
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      language:
+        description: "Shall be specified as an IETF BCP 47 language tag (e.g. en-US).  Applies to the Name.name attribute.IETF language tags combine subtags from other standards such as ISO 639, ISO 15924, ISO 3166-1, and UN M.49. The tag structure has been standardized by the IETF in Best Current Practice (BCP) 47; the subtags are maintained by the IANA Language Subtag Registry."
+        annotations:
+          ea_guid: "EAID_1CDB7A10_1751_4c1b_ABE3_5ED6BB21BB77"
+        slot_uri: nc:Name.language
+        range: string
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      name:
+        description: "Any free text that used as a name or alternative identifier of the object."
+        annotations:
+          ea_guid: "EAID_A2162B14_022E_4cda_AC84_B9D32A0C6C00"
+        slot_uri: cim:Name.name
+        range: string
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      IdentifiedObject:
+        description: "Identified object that this name designates."
+        annotations:
+          ea_guid: "EAID_4A361A5D_BE43_4241_8F7E_0AD34B0B04EA-A"
+        slot_uri: nc:Name.IdentifiedObject
+        range: IdentifiedObject
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      NameType:
+        description: "Type of this name."
+        annotations:
+          ea_guid: "EAID_2CD9A816_5335_4009_B538_7B33D2C2E2AC-A"
+        slot_uri: nc:Name.NameType
+        range: NameType
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      NamingAuthority:
+        description: "Authority responsible for managing this name."
+        annotations:
+          ea_guid: "EAID_3F50976A_097F_4310_997C_1AFD9BAFDE00-B"
+        slot_uri: nc:Name.NamingAuthority
+        range: NamingAuthority
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      UniqueIdentifiedObject:
+        description: "Identified object that this alternative identifier designates."
+        annotations:
+          ea_guid: "EAID_175AF668_4DAB_4419_AFB0_31691C4331E4-A"
+        slot_uri: nc:Name.UniqueIdentifiedObject
+        range: IdentifiedObject
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+  NameType:
+    description: "Type of name. Possible values for attribute 'name' are implementation dependent but standard profiles may specify types. An enterprise may have multiple IT systems each having its own local name for the same object, e.g. a planning system may have different names from an EMS. An object may also have different names within the same IT system, e.g. localName as defined in CIM version 14. The definition from CIM14 is:The localName is a human readable name of the object. It is a free text name local to a node in a naming hierarchy similar to a file directory structure. A power system related naming hierarchy may be: Substation, VoltageLevel, Equipment etc. Children of the same parent in such a hierarchy have names that typically are unique among them."
+    annotations:
+      ea_guid: "EAID_666F94BF_13E3_4947_830F_3A2D4E7CC9FC"
+    class_uri: cim:NameType
+    attributes:
+      mRID:
+        description: "Master resource identifier issued by a model authority. The mRID is unique within an exchange context. Global uniqueness is easily achieved by using a UUID, as specified in RFC 4122, for the mRID. The use of UUID is strongly recommended.For CIMXML data files in RDF syntax conforming to IEC 61970-552, the mRID is mapped to rdf:ID or rdf:about attributes that identify CIM object elements."
+        annotations:
+          ea_guid: "EAID_36DAF287_2842_499b_9F81_87855DDD511D"
+        slot_uri: nc:NameType.mRID
+        range: string
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      description:
+        description: "Description of the name type."
+        annotations:
+          ea_guid: "EAID_B831899F_A8DB_470e_B41E_AE8F085A6225"
+        slot_uri: cim:NameType.description
+        range: string
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      name:
+        description: "Name of the name type."
+        annotations:
+          ea_guid: "EAID_EEC57734_55A8_4d7d_BCBB_44785732CBD8"
+        slot_uri: cim:NameType.name
+        range: string
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      NamingAuthority:
+        description: "Authority responsible for managing this name type."
+        annotations:
+          ea_guid: "EAID_80556E77_BBD3_4185_919B_9AE4531931CF-B"
+        slot_uri: nc:NameType.NamingAuthority
+        range: NamingAuthority
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+  NamingAuthority:
+    description: "Authority responsible for creation and management of names of a given name type and/or name; typically an organization or an enterprise system."
+    annotations:
+      ea_guid: "EAID_C9EEDD28_EF71_456f_AC4A_1B8DF2A4AA8B"
+    class_uri: nc:NamingAuthority
+    attributes:
+      mRID:
+        description: "Master resource identifier issued by a model authority. The mRID is unique within an exchange context. Global uniqueness is easily achieved by using a UUID, as specified in RFC 4122, for the mRID. The use of UUID is strongly recommended.For CIMXML data files in RDF syntax conforming to IEC 61970-552, the mRID is mapped to rdf:ID or rdf:about attributes that identify CIM object elements."
+        annotations:
+          ea_guid: "EAID_23D1A2EE_2ECA_4792_B422_3EA88B0C69E8"
+        slot_uri: nc:NamingAuthority.mRID
+        range: string
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      description:
+        description: "Description of the name authority."
+        annotations:
+          ea_guid: "EAID_F35DEC70_5AA4_4227_A499_E726DB96C377"
+        slot_uri: nc:NamingAuthority.description
+        range: string
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+      name:
+        description: "Name of the name authority."
+        annotations:
+          ea_guid: "EAID_51B500FC_0E1B_4a62_A84C_68D07DBEAB59"
+        slot_uri: nc:NamingAuthority.name
+        range: string
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+  ObjectType:
+    description: "Identifies the specialised type of an object when the instance object is serialised using a generalised class. It may be useful when the object type is not otherwise included in the exchange. For example, a Meter may be serialised as an EndDevice in message exchanges and need to have the ObjectType.type be specified as 'Meter' to provide context to the message receiver."
+    annotations:
+      ea_guid: "EAID_6EFA2768_412F_4006_938D_555FB8CD8192"
+    class_uri: nc:ObjectType
+    attributes:
+      type:
+        description: "The specialised type of an object when the instance object is serialised using a generalised class. For example, a Meter being serialised as an EndDevice in a message exchange should have the type attribute specified as 'Meter'."
+        annotations:
+          ea_guid: "EAID_8C23E544_6FF2_4ad3_B438_881A9A81DA7C"
+        slot_uri: nc:ObjectType.type
+        range: string
+        minimum_cardinality: 0
+        maximum_cardinality: 1
+types:
+enums:
